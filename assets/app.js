@@ -64,12 +64,12 @@ const I18N = {
     "vs-note":"Your photo is processed entirely in your browser — this demo makes zero network requests and stores nothing.",
     "vs-bad-type":"Unsupported file type — use JPG, PNG or WebP.",
     "sv-kicker":"Why us","sv-title":"More than a parts counter",
-    "sv-sub":"From routine consumables to AOG critical response — parts supply that keeps GSE fleets moving.",
-    "sv1t":"24/7 AOG & critical desk","sv1d":"Grounded equipment costs money every minute. Our critical desk quotes and ships around the clock.",
+    "sv-sub":"From routine consumables to urgent AOG needs — parts supply that keeps GSE fleets moving.",
+    "sv1t":"Urgent & AOG support","sv1d":"Grounded equipment costs money every minute. Send the deadline — urgent enquiries are prioritised.",
     "sv2t":"Hard-to-find sourcing","sv2d":"Obsolete or long-lead OEM parts — we trace stock across a global supplier and exchange network.",
     "sv3t":"Exchange & overhaul","sv3d":"Serviceable exchange cores for cylinders, GPUs and wheel & brake — lower cost, shorter downtime.",
     "sv4t":"Consignment stock","sv4d":"We hold agreed inventory on site at your hub, so consumables are on the shelf before you need them.",
-    "sv5t":"Worldwide logistics","sv5d":"DDP shipping, AOG hand-carry and full export documentation handled by our logistics team.",
+    "sv5t":"Worldwide logistics","sv5d":"DDP shipping, expedited options and full export documentation handled by our logistics team.",
     "sv6t":"Technical support","sv6d":"Breakdown diagnosis, parts identification from nameplate photos, and interchange advice from GSE engineers.",
     "ab-kicker":"About us","ab-title":"From people who run the machines.",
     "ab-lead":"GSE Spares has supplied ground support equipment parts since 2012 — tow tractors, belt loaders, GPUs, air start units, passenger stairs and more.",
@@ -81,15 +81,15 @@ const I18N = {
     "ct-title":"Certified quality","ct-easa":"EASA Part-145 partner",
     "ct-sub":"Certificates available on request. Placeholders shown in this template.",
     "rfq-kicker":"Get a quote","rfq-title":"Request for quotation",
-    "rfq-sub":"Tell us the part numbers or the equipment — we reply within one business day, AOG immediately.",
+    "rfq-sub":"Tell us the part numbers or the equipment — we reply within one business day.",
     "f-name":"Name *","f-company":"Company","f-email":"Email *","f-phone":"Phone",
     "f-msg":"Part numbers / equipment *","f-send":"Submit RFQ",
-    "f-note":"We reply within one business day — AOG enquiries get priority.",
+    "f-note":"We reply within one business day.",
     "f-ok-t":"RFQ received",
-    "f-ok-d":"Thank you — our sales team has received your enquiry and will reply within one business day (AOG immediately).",
+    "f-ok-d":"Thank you — our sales team has received your enquiry and will reply within one business day.",
     "f-err-name":"Please tell us your name.","f-err-email":"Please enter a valid email address.","f-err-msg":"Please list at least one part number or equipment type.",
     "f-sending":"Sending…","f-err-send":"Sending failed — please try again shortly, or email us directly.",
-    "info-title":"Talk to our team","info-sales":"Sales & RFQ","info-aog":"AOG / critical desk",
+    "info-title":"Talk to our team","info-sales":"Sales & RFQ",
     "info-addr":"Address","info-hours":"Hours",
     "info-hours-v":"Mon–Fri 09:00–18:00 (HKT)",
     "ft-about":"Independent supplier of airport ground support equipment parts since 2012. Genuine OEM and certified PMA parts, exchange units and technical support.",
@@ -167,12 +167,12 @@ const I18N = {
     "vs-note":"相片只在你嘅瀏覽器內處理 — 此示範零網絡請求，亦唔會儲存任何資料。",
     "vs-bad-type":"不支援此檔案格式 — 請用 JPG、PNG 或 WebP。",
     "sv-kicker":"點揀我哋","sv-title":"唔止係零件櫃位",
-    "sv-sub":"由日常耗材到 AOG 緊急應援 — 令 GSE 車隊保持運轉嘅零件供應。",
-    "sv1t":"24/7 AOG 緊急熱線","sv1d":"設備每停一分鐘都係錢。緊急熱線全日候命，即報價即發貨。",
+    "sv-sub":"由日常耗材到緊急 AOG 需求 — 令 GSE 車隊保持運轉嘅零件供應。",
+    "sv1t":"緊急及 AOG 支援","sv1d":"設備每停一分鐘都係錢。話我知你要幾時要貨 — 緊急查詢會優先處理。",
     "sv2t":"冷門零件採購","sv2d":"停產或長交期 OEM 零件 — 我哋透過全球供應商及交換網絡追貨。",
     "sv3t":"交換件及大修","sv3d":"油缸、地面電源、車輪制動均有可維修交換件 — 更平、停機時間更短。",
     "sv4t":"寄售庫存","sv4d":"按協議喺你嘅樞紐機場備貨，耗材未用先到貨。",
-    "sv5t":"全球物流","sv5d":"DDP 運輸、AOG 手提急送，出口文件由物流團隊一手包辦。",
+    "sv5t":"全球物流","sv5d":"DDP 運輸、加急安排，出口文件由物流團隊一手包辦。",
     "sv6t":"技術支援","sv6d":"故障診斷、憑銘牌相片辨認零件、GSE 工程師提供互換建議。",
     "ab-kicker":"關於我哋","ab-title":"開工場嘅人做嘅零件生意。",
     "ab-lead":"GSE Spares 由 2012 年開始供應機場地勤設備零件 — 牽引車、行李輸送帶車、地面電源、氣源車、乘客登機梯等。",
@@ -184,15 +184,15 @@ const I18N = {
     "ct-title":"認證品質","ct-easa":"EASA Part-145 夥伴",
     "ct-sub":"證書可按要求提供。此模板顯示為佔位資料。",
     "rfq-kicker":"索取報價","rfq-title":"詢價請求 (RFQ)",
-    "rfq-sub":"話我知零件編號或設備型號 — 一個工作天內回覆，AOG 即時處理。",
+    "rfq-sub":"話我知零件編號或設備型號 — 一個工作天內回覆。",
     "f-name":"姓名 *","f-company":"公司","f-email":"電郵 *","f-phone":"電話",
     "f-msg":"零件編號 / 設備 *","f-send":"發送詢價",
-    "f-note":"一個工作天內回覆 — AOG 優先處理。",
+    "f-note":"一個工作天內回覆。",
     "f-ok-t":"已收到詢價",
-    "f-ok-d":"多謝 — 銷售團隊已收到你嘅查詢，一個工作天內回覆（AOG 即時處理）。",
+    "f-ok-d":"多謝 — 銷售團隊已收到你嘅查詢，一個工作天內回覆。",
     "f-err-name":"請填寫姓名。","f-err-email":"請填寫有效電郵地址。","f-err-msg":"請列出至少一項零件編號或設備型號。",
     "f-sending":"發送中…","f-err-send":"發送失敗 — 請稍後再試，或直接電郵我哋。",
-    "info-title":"聯絡我哋團隊","info-sales":"銷售及詢價","info-aog":"AOG 緊急熱線",
+    "info-title":"聯絡我哋團隊","info-sales":"銷售及詢價",
     "info-addr":"地址","info-hours":"辦公時間",
     "info-hours-v":"週一至五 09:00–18:00 (HKT)",
     "ft-about":"自 2012 年起獨立供應機場地勤設備零件。原廠及認證 PMA 零件、交換件及技術支援。",
@@ -1353,7 +1353,7 @@ function initForms(){
     let ok = true;
     if(!name){ setErr("#cName","#eName",t("f-err-name")); ok = false; } else setErr("#cName","#eName","");
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ setErr("#cEmail","#eEmail",t("f-err-email")); ok = false; } else setErr("#cEmail","#eEmail","");
-    if(!msg){ setErr("#cMsg","#eMsg",t("f-err-msg")); ok = false; } else setErr("#cMsg","#eMsg","");
+    if(!msg && !$("#rfqItems").value){ setErr("#cMsg","#eMsg",t("f-err-msg")); ok = false; } else setErr("#cMsg","#eMsg","");
     if(!ok) return;
     const items = $("#rfqItems").value;
     const msgField = form.querySelector('[name=message]');
@@ -1386,8 +1386,11 @@ function initForms(){
     const items = cartItemsText();
     if(!items) return;
     const note = $("#cartNote").value.trim();
-    $("#rfqItems").value = items + (note ? "\n— Note —\n" + note : "");
+    const list = items + (note ? "\n— Note —\n" + note : "");
+    $("#cMsg").value = list;          // visible, editable prefill
+    $("#rfqItems").value = "";        // avoid double-append on submit
     $("#cartOk").hidden = false;
+    $("#cartClose").click();          // lift scrim so the form is clickable
     location.hash = "#contact";
   });
 }
