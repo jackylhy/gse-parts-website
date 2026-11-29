@@ -79,7 +79,11 @@ const I18N = {
     "ab4t":"Photo identification service","ab4d":"No part number? Send a photo of the part or its nameplate — we identify it and quote, usually within one business day.",
     "nav-about":"About",
     "ct-title":"Certified quality","ct-easa":"EASA Part-145 partner",
-    "ct-sub":"Certificates available on request. Placeholders shown in this template.",
+    "ct-sub":"Certificates available on request.",
+    "pg-cat-kicker":"Catalog","pg-cat-title":"Parts Catalog.","pg-cat-sub":"Browse every listed part by number, equipment type, brand and condition. Filter, shortlist, and send one consolidated RFQ.",
+    "pg-about-kicker":"About us","pg-about-title":"Workshop roots. Global parts network.","pg-about-sub":"GSE Spares is the parts arm of an independent Hong Kong GSE workshop — every listing is backed by hands-on fitment experience.",
+    "pg-contact-kicker":"Contact","pg-contact-title":"Request a quote.","pg-contact-sub":"Send part numbers or a nameplate photo — you get a substantive reply within one business day.",
+    "cta-title":"Can't find the part? We'll source it.","cta-sub":"Nameplate photo, old part number or equipment model — any starting point works.","cta-btn":"Start an RFQ →",
     "rfq-kicker":"Get a quote","rfq-title":"Request for quotation",
     "rfq-sub":"Tell us the part numbers or the equipment — we reply within one business day.",
     "f-name":"Name *","f-company":"Company","f-email":"Email *","f-phone":"Phone",
@@ -182,7 +186,11 @@ const I18N = {
     "ab4t":"影相辨認零件","ab4d":"冇零件編號？影張零件或銘牌相俾我哋 — 我哋辨認之後報價，通常一個工作天內回覆。",
     "nav-about":"關於我哋",
     "ct-title":"認證品質","ct-easa":"EASA Part-145 夥伴",
-    "ct-sub":"證書可按要求提供。此模板顯示為佔位資料。",
+    "ct-sub":"證書可按要求提供。",
+    "pg-cat-kicker":"零件目錄","pg-cat-title":"零件總目錄。","pg-cat-sub":"按零件號、設備類型、品牌與狀態瀏覽全部上架零件；篩選、加入清單，一次過發出合併報價。",
+    "pg-about-kicker":"關於我們","pg-about-title":"車房起家．全球零件網絡。","pg-about-sub":"GSE Spares 是香港獨立 GSE 維修車房的零件部門 — 每件上架零件都有實裝經驗做後盾。",
+    "pg-contact-kicker":"聯絡我們","pg-contact-title":"取得報價。","pg-contact-sub":"俾零件號或銘牌相我哋 — 一個工作天內有實質回覆。",
+    "cta-title":"搵唔到零件？我哋幫你搵。","cta-sub":"銘牌相、舊零件號或設備型號 — 任何起點都得。","cta-btn":"開始詢價 →",
     "rfq-kicker":"索取報價","rfq-title":"詢價請求 (RFQ)",
     "rfq-sub":"話我知零件編號或設備型號 — 一個工作天內回覆。",
     "f-name":"姓名 *","f-company":"公司","f-email":"電郵 *","f-phone":"電話",
@@ -695,12 +703,14 @@ function renderCats(){
 /* ---------------- models ---------------- */
 let modelFilter = null;
 function renderModels(){
-  const q = ($("#modelSearch").value || "").trim().toLowerCase();
+  const msEl = $("#modelSearch");
   const grid = $("#modelGrid");
+  const chips = $("#brandChips");
+  if(!msEl || !grid || !chips) return;  // page without the models strip (catalog.html etc.)
+  const q = (msEl.value || "").trim().toLowerCase();
   grid.textContent = "";
 
   const brands = [...new Set(MODELS.map(m => m.oem))].sort();
-  const chips = $("#brandChips");
   chips.textContent = "";
   const allChip = document.createElement("button");
   allChip.type = "button";
@@ -937,6 +947,7 @@ function renderCart(){
   const badge = $("#cartBadge");
   badge.textContent = cart.size;
   badge.hidden = !hasItems;
+  try{ sessionStorage.setItem("gs_cart", JSON.stringify([...cart])); }catch(err){ /* storage blocked — in-memory only */ }
 }
 
 function addToCart(pn){
@@ -1317,11 +1328,8 @@ function goHero(q){
   $("#suggest").hidden = true;
   const items = heroCandidates(q);
   if(items.length === 1){ items[0].act(); return; }
-  clearModelFilter();
-  state.q = q;
-  $("#catSearch").value = q;
-  renderParts();
-  location.hash = "#parts";
+  /* multi-match: hand off to the dedicated catalog page with the query deep-linked */
+  location.href = "catalog.html?q=" + encodeURIComponent(q.trim());
 }
 
 /* ---------------- RFQ form (FormSubmit email backend) ---------------- */
@@ -1338,6 +1346,7 @@ function cartItemsText(){
 
 function initForms(){
   const form = $("#rfqForm");
+  if(form){
   const sendBtn = $("#rfqSend");
   const setErr = (inputId, errId, msg) => {
     const err = $(errId);
@@ -1382,17 +1391,31 @@ function initForms(){
     }
   });
 
+  }
+
   $("#cartSubmit").addEventListener("click", () => {
     const items = cartItemsText();
     if(!items) return;
     const note = $("#cartNote").value.trim();
     const list = items + (note ? "\n— Note —\n" + note : "");
-    $("#cMsg").value = list;          // visible, editable prefill
-    $("#rfqItems").value = "";        // avoid double-append on submit
-    $("#cartOk").hidden = false;
-    $("#cartClose").click();          // lift scrim so the form is clickable
-    location.hash = "#contact";
+    if($("#cMsg") && $("#rfqForm")){
+      $("#cMsg").value = list;        // visible, editable prefill
+      $("#rfqItems").value = "";      // avoid double-append on submit
+      $("#cartOk").hidden = false;
+      $("#cartClose").click();        // lift scrim so the form is clickable
+      location.hash = "#contact";
+    } else {
+      /* page without an inline form (catalog/about): carry the list to contact.html */
+      try{ sessionStorage.setItem("gs_rfq_prefill", list); }catch(err){ /* ignore */ }
+      location.href = "contact.html";
+    }
   });
+
+  /* arriving from another page with an RFQ list in hand */
+  try{
+    const pre = sessionStorage.getItem("gs_rfq_prefill");
+    if(pre && $("#cMsg")){ $("#cMsg").value = pre; sessionStorage.removeItem("gs_rfq_prefill"); }
+  }catch(err){ /* ignore */ }
 }
 
 /* ---------------- drawer / misc UI ---------------- */
@@ -1455,15 +1478,54 @@ function resetFilters(){
 /* defined as <template> nodes appended at runtime keeps index.html lean */
 
 /* ---------------- boot ---------------- */
+function safe(fn){ try{ fn(); }catch(err){ console.warn("[boot] init skipped:", err && err.message); } }
+
+/* multi-page deep links: catalog.html?q=&cat=&cond=&price=&sort=&stock=&model=OEM%7CMODEL */
+function applyUrlPreset(){
+  const p = new URLSearchParams(location.search);
+  if(![...p.keys()].length) return;
+  if(p.get("q") !== null){ state.q = p.get("q"); const el = $("#catSearch"); if(el) el.value = state.q; }
+  ["cat","cond","price","sort"].forEach(k => {
+    const v = p.get(k);
+    if(v){
+      state[k] = v;
+      const el = $("#f" + k[0].toUpperCase() + k.slice(1));
+      if(el) el.value = v;
+    }
+  });
+  if(p.get("stock") === "1"){ state.stockOnly = true; const el = $("#fStock"); if(el) el.checked = true; }
+  const mo = p.get("model");
+  if(mo){
+    const hit = MODELS.find(m => (m.oem + "|" + m.m).toLowerCase() === decodeURIComponent(mo).toLowerCase());
+    if(hit){
+      modelFilter = hit;
+      const bt = $("#modelBannerText"); if(bt) bt.textContent = t("mb-showing") + " " + hit.oem + " " + hit.m;
+      const bn = $("#modelBanner"); if(bn) bn.hidden = false;
+    }
+  }
+  renderParts();
+}
+
+/* cart persists across pages within the session */
+function cartLoad(){
+  try{
+    const raw = sessionStorage.getItem("gs_cart");
+    if(raw) JSON.parse(raw).forEach(([pn, q]) => cart.set(pn, q));
+  }catch(err){ /* corrupted state — start clean */ }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-  initUi();
-  initSearchModes();
-  initFinder();
-  initXref();
-  initHeroSearch();
-  initVisualSearch();
-  initForms();
-  applyI18n();
-  renderFeatured();
-  renderBrandWall();
+  cartLoad();
+  safe(initUi);
+  safe(initSearchModes);
+  safe(initFinder);
+  safe(initXref);
+  safe(initHeroSearch);
+  safe(initVisualSearch);
+  safe(initForms);
+  safe(applyI18n);
+  safe(renderFeatured);
+  safe(renderBrandWall);
+  safe(renderCart);
+  safe(applyUrlPreset);
 });
