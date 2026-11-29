@@ -266,7 +266,7 @@ const MODELS = [
    fits: fleet models this part is used on (up to 6) */
 const PARTS = [
   {"pn":"100224", "nm":"Fuel Filter", "cat":"filter", "cond":"new", "price":null, "stock":3, "fits":["SORENTO DIESEL"], "oem":"31920-P2900", "img":"assets/parts/100224_megazip.webp"},
-  {"pn":"100225", "nm":"Air Filter", "cat":"filter", "cond":"new", "price":null, "stock":3, "fits":["SORENTO DIESEL"], "oem":"28113-L1000", "img":"assets/parts/100225_megazip.webp"},
+  {"pn":"100225", "nm":"Air Filter", "cat":"filter", "cond":"new", "price":null, "stock":3, "fits":["SORENTO DIESEL"], "oem":"28113-L1000", "img":"assets/parts/100225_real.webp"},
   {"pn":"100245", "nm":"Engine Mount (R)", "cat":"engine", "cond":"new", "price":null, "stock":3, "fits":["02-2TD25", "52-2TD25"], "oem":"12361-76010-71", "img":"assets/parts/100245_real.webp"},
   {"pn":"100319", "nm":"Speed Meter Assembly Toyota", "cat":"electrical", "cond":"new", "price":null, "stock":3, "fits":["42-2TD25", "52-2TD25"], "oem":"57210-43630-71", "img":"assets/parts/100319_megazip.webp"},
   {"pn":"100383", "nm":"STARTER 3957597 (GPU456)", "cat":"electrical", "cond":"new", "price":null, "stock":3, "fits":["JST-25"], "img":"assets/parts/100383_real.webp"},
