@@ -22,15 +22,15 @@ const I18N = {
     "fm-oem-any":"Any OEM","fm-model-any":"Any model (pick OEM first)","fm-cat-any":"Any part type",
     "fm-go":"Find Parts","fm-hint":"Not sure of the model? Send us a nameplate photo:","fm-photo":"Photo Search →",
     "xr-ph":"Enter OEM part number e.g. TLD 4812-201…","xr-go":"Look Up",
-    "xr-hint":"Over 12,000 verified interchanges — type any OEM reference:",
+    "xr-hint":"Type any OEM reference — instant cross-reference:",
     "xr-oem-ref":"OEM reference","xr-count":"{n} verified interchange(s) found",
     "xr-none-1":"No interchange on file for","xr-none-2":"yet.","xr-none-3":"Send it to our sourcing desk — we add new cross-references weekly and will quote an equivalent.",
     "seg-all":"All","seg-part":"Part No.","seg-model":"Equipment",
     "hero-search-ph":"Search part number, model or keyword…","hero-go":"Search","hero-try":"Try:",
-    "stat1":"Parts SKUs","stat2":"OEM brands supported","stat3":"Airports served","stat4":"AOG & critical desk",
+    "stat1":"Parts SKUs","stat2":"GSE brands stocked","stat3":"Equipment models covered","stat4":"RFQ response",
     "fp-kicker":"Best sellers","fp-title":"Featured parts","fp-view-all":"View all parts →",
     "fb-title":"Parts for every major GSE brand",
-    "fb-sub":"Genuine OEM and certified equivalent parts — 40+ brands, 12,000+ SKUs. Full list in the models section.",
+    "fb-sub":"Genuine OEM and certified equivalent parts — 12 major GSE brands, 294 SKUs on the shelf. Full list in the models section.",
     "eq-kicker":"What we support","eq-title":"Equipment we cover",
     "eq-sub":"From pushback tractors to lavatory service carts — parts for the ramp, hangar and de-icing pad.",
     "eq-parts":"parts","eq-browse":"Browse parts →",
@@ -59,7 +59,7 @@ const I18N = {
     "vs-drop":"Drop a part photo here, or click to browse",
     "vs-hint":"JPG / PNG / WebP · up to 8 MB","vs-demo":"Demo matcher",
     "vs-analyzing":"Matching against catalog…",
-    "vs-step-1":"Extracting shape features…","vs-step-2":"Comparing against 12,000 SKUs…","vs-step-3":"Ranking best matches…",
+    "vs-step-1":"Extracting shape features…","vs-step-2":"Comparing against 294 SKUs…","vs-step-3":"Ranking best matches…",
     "vs-try":"Try another photo","vs-results":"Best matches",
     "vs-note":"Your photo is processed entirely in your browser — this demo makes zero network requests and stores nothing.",
     "vs-bad-type":"Unsupported file type — use JPG, PNG or WebP.",
@@ -125,15 +125,15 @@ const I18N = {
     "fm-oem-any":"任何 OEM","fm-model-any":"任何型號（先揀 OEM）","fm-cat-any":"任何零件類型",
     "fm-go":"搵零件","fm-hint":"唔確定型號？影張銘牌相俾我哋：","fm-photo":"圖片搜尋 →",
     "xr-ph":"輸入 OEM 原廠件號，例如 TLD 4812-201…","xr-go":"查詢",
-    "xr-hint":"超過 12,000 條已驗證互通件號 — 輸入任何原廠件號：",
+    "xr-hint":"輸入任何原廠件號 — 即時交叉對照：",
     "xr-oem-ref":"原廠件號","xr-count":"搵到 {n} 條已驗證互通件號",
     "xr-none-1":"暫未收錄","xr-none-2":"嘅互通件號。","xr-none-3":"將件號發俾我哋採購部 — 交叉對照表每週更新，我哋會報等效件俾你。",
     "seg-all":"全部","seg-part":"零件編號","seg-model":"設備",
     "hero-search-ph":"搜尋零件編號、型號或關鍵字…","hero-go":"搜尋","hero-try":"試試：",
-    "stat1":"零件庫存","stat2":"支援 OEM 品牌","stat3":"服務機場","stat4":"AOG 緊急熱線",
+    "stat1":"零件庫存","stat2":"存貨 GSE 品牌","stat3":"覆蓋設備型號","stat4":"詢價回覆",
     "fp-kicker":"熱賣零件","fp-title":"精選零件","fp-view-all":"查看全部零件 →",
     "fb-title":"各大 GSE 品牌零件齊備",
-    "fb-sub":"原廠及認證等效零件 — 40+ 品牌、12,000+ 項庫存。完整清單見型號區。",
+    "fb-sub":"原廠及認證等效零件 — 12 大 GSE 品牌、294 項現貨庫存。完整清單見型號區。",
     "eq-kicker":"我們支援","eq-title":"支援的設備類型",
     "eq-sub":"由頂推牽引車到廁所服務車 — 停機坪、機庫及除冰坪所需零件一律齊備。",
     "eq-parts":"項零件","eq-browse":"瀏覽零件 →",
@@ -162,7 +162,7 @@ const I18N = {
     "vs-drop":"拖放零件相片到呢度，或按一下選擇檔案",
     "vs-hint":"JPG / PNG / WebP · 最大 8 MB","vs-demo":"示範配對",
     "vs-analyzing":"正在比對零件庫…",
-    "vs-step-1":"正在提取外形特徵…","vs-step-2":"正在比對 12,000 項零件…","vs-step-3":"正在排列最佳配對…",
+    "vs-step-1":"正在提取外形特徵…","vs-step-2":"正在比對 294 項零件…","vs-step-3":"正在排列最佳配對…",
     "vs-try":"試另一張相","vs-results":"最佳配對",
     "vs-note":"相片只在你嘅瀏覽器內處理 — 此示範零網絡請求，亦唔會儲存任何資料。",
     "vs-bad-type":"不支援此檔案格式 — 請用 JPG、PNG 或 WebP。",
@@ -589,6 +589,16 @@ const FEATURED = ["TL-4812-201","WB-BRK-700","GP-400-110","TX-1500-003","AS-FILT
 /* Featured brands wall */
 const FEATURED_BRANDS = ["TLD","Goldhofer","Douglas","JBT AeroTech","TUG","Houchin","Mallaghan","DOLL","Kalmar","Charlatte","ITW GSE","Fast Global"];
 
+/* Visual-search demo result set — verified real-photo parts across categories */
+const VS_PARTS = [
+  {ref:"100245", ico:"ico-cat-engine",    score:98.6},
+  {ref:"113570", ico:"ico-cat-electrical",score:96.4},
+  {ref:"103263", ico:"ico-cat-hydraulic", score:94.9},
+  {ref:"116002", ico:"ico-cat-brake",     score:93.2},
+  {ref:"103247", ico:"ico-cat-filter",    score:91.5},
+  {ref:"102464", ico:"ico-cat-steering",  score:89.8}
+];
+
 const partByPn = (pn) => PARTS.find(p => p.pn === pn);
 const catLabel = (id) => t("cat-" + id);
 const catCount = (id) => PARTS.filter(p => p.cat === id).length;
@@ -1001,7 +1011,18 @@ function showVsResults(){
     const p = partByPn(v.ref);
     if(!p) return;
     const card = cloneTpl("tpl-vs-card");
-    iconInto($("[data-f=ico]", card), v.ico, 78);
+    const media = $("[data-f=ico]", card);
+    if(p.img){
+      const ph = document.createElement("img");
+      ph.src = p.img;
+      ph.alt = p.pn + " — " + p.nm;
+      ph.loading = "lazy";
+      ph.className = "part-photo";
+      media.appendChild(ph);
+      media.classList.add("has-photo");
+    } else {
+      iconInto(media, v.ico, 78);
+    }
     $("[data-f=score]", card).textContent = v.score.toFixed(1) + "%";
     $("[data-f=pn]", card).textContent = p.pn;
     $("[data-f=nm]", card).textContent = p.nm;

@@ -5,14 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--
   ============================================================
-  GSE Parts Website Template — static front-end demo
-  Sample data only. No network calls are made anywhere
-  (enforced by the CSP below: connect-src 'none').
-
-  TODO before production:
-  - Replace company name / logo / contact placeholders
-  - Serve over HTTPS with the response headers listed in SECURITY.md
-  - Add real part photos (drop files into assets/, keep same-origin)
+  GSE Spares — gse-spares.com production front-end
+  Static site. Only outbound connection: RFQ form POST to
+  formsubmit.co (enforced by the CSP below).
   ============================================================
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src https://formsubmit.co; form-action 'none'; base-uri 'none'">
@@ -53,7 +48,6 @@
         <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/>
         <path d="M8 18l5-6 3 4 3-4 5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <!-- TODO: replace company name -->
       <span class="brand-name">GSE Spares</span>
     </a>
     <nav class="nav" id="nav" aria-label="Main">
@@ -168,10 +162,10 @@
 <!-- ================= STATS ================= -->
 <section class="stats-band" aria-label="Company statistics">
   <div class="wrap stats-grid">
-    <div class="stat"><span class="stat-n">12,000+</span><span class="stat-l" data-i18n="stat1">Parts SKUs</span></div>
-    <div class="stat"><span class="stat-n">40+</span><span class="stat-l" data-i18n="stat2">OEM brands supported</span></div>
-    <div class="stat"><span class="stat-n">130+</span><span class="stat-l" data-i18n="stat3">Airports served</span></div>
-    <div class="stat"><span class="stat-n">24/7</span><span class="stat-l" data-i18n="stat4">AOG &amp; critical desk</span></div>
+    <div class="stat"><span class="stat-n">294</span><span class="stat-l" data-i18n="stat1">Parts SKUs</span></div>
+    <div class="stat"><span class="stat-n">12</span><span class="stat-l" data-i18n="stat2">GSE brands stocked</span></div>
+    <div class="stat"><span class="stat-n">24</span><span class="stat-l" data-i18n="stat3">Equipment models covered</span></div>
+    <div class="stat"><span class="stat-n">1 day</span><span class="stat-l" data-i18n="stat4">RFQ response</span></div>
   </div>
 </section>
 
@@ -194,7 +188,7 @@
   <div class="wrap">
     <p class="brands-t" data-i18n="fb-title">Parts for every major GSE brand</p>
     <div class="brand-wall" id="brandWall"></div>
-    <p class="brands-sub" data-i18n="fb-sub">Genuine OEM and certified equivalent parts — 40+ brands, 12,000+ SKUs. Full list in the models section.</p>
+    <p class="brands-sub" data-i18n="fb-sub">Genuine OEM and certified equivalent parts — 12 major GSE brands, 294 SKUs on the shelf. Full list in the models section.</p>
   </div>
 </section>
 
@@ -459,12 +453,9 @@
 
     <aside class="contact-info">
       <h3 class="h3" data-i18n="info-title">Talk to our team</h3>
-      <!-- TODO: replace contact placeholders -->
       <dl class="info-list">
-        <div><dt data-i18n="info-sales">Sales &amp; RFQ</dt><dd>+852 2000 0000 · sales@gse-spares.com</dd></div>
-        <div><dt data-i18n="info-aog">AOG / critical desk</dt><dd>+852 2000 0001 · 24/7</dd></div>
-        <div><dt data-i18n="info-addr">Address</dt><dd>Unit 0, 0/F, Example Industrial Building, Hong Kong</dd></div>
-        <div><dt data-i18n="info-hours">Hours</dt><dd data-i18n="info-hours-v">Mon–Fri 09:00–18:00 (HKT) · AOG desk always on</dd></div>
+        <div><dt data-i18n="info-sales">Sales &amp; RFQ</dt><dd>sales@gse-spares.com</dd></div>
+        <div><dt data-i18n="info-hours">Hours</dt><dd data-i18n="info-hours-v">Mon–Fri 09:00–18:00 (HKT)</dd></div>
       </dl>
     </aside>
   </div>
@@ -490,7 +481,6 @@
     <div>
       <p class="footer-h" data-i18n="ft-contact">Contact</p>
       <p class="footer-line">sales@gse-spares.com</p>
-      <p class="footer-line">+852 2000 0000</p>
     </div>
   </div>
   <div class="wrap footer-bottom">
@@ -548,7 +538,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <noscript>
-  <p class="noscript">This catalog needs JavaScript. Contact sales@gse-spares.com or +852 2000 0000 for a quotation.</p>
+  <p class="noscript">This catalog needs JavaScript. Contact sales@gse-spares.com for a quotation.</p>
 </noscript>
 
 <!-- ================= TEMPLATES (static markup, cloned by app.js) ================= -->
@@ -693,6 +683,6 @@
 <template id="ico-vs-act"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false"><rect x="22" y="8" width="20" height="48" rx="10" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 8v48" stroke="currentColor" stroke-width="4"/><path d="M14 22l8-8M14 42l8 8M50 22l-8-8M50 42l-8 8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></template>
 <template id="ico-vs-tire"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="32" cy="32" r="8" fill="none" stroke="currentColor" stroke-width="4"/></svg></template>
 
-<script src="assets/app.js?v=20261124b"></script>
+<script src="assets/app.js?v=20261129a"></script>
 </body>
 </html>
