@@ -17,6 +17,7 @@ const I18N = {
     "hero-kicker":"Ground support equipment parts",
     "hero-title":"Keep your ramp moving.",
     "hero-sub":"Genuine and PMA parts for tow tractors, belt loaders, GPUs, air start units and more — sourced, certified and shipped worldwide.",
+    "hero-cta":"Browse the parts catalog",
     "fm-finder":"Equipment Finder","fm-search":"Part No. Search","fm-xref":"Cross-Reference",
     "fm-oem":"OEM / Brand","fm-model":"Equipment Model","fm-cat":"Part Type",
     "fm-oem-any":"Any OEM","fm-model-any":"Any model (pick OEM first)","fm-cat-any":"Any part type",
@@ -124,6 +125,7 @@ const I18N = {
     "hero-kicker":"機場地勤設備零件",
     "hero-title":"讓停機坪不停擺。",
     "hero-sub":"牽引車、行李輸送帶車、地面電源、氣源車等原廠及 PMA 零件 — 全球採購、認證齊全、直送到場。",
+    "hero-cta":"瀏覽零件目錄",
     "fm-finder":"設備搜尋器","fm-search":"零件編號搜尋","fm-xref":"交叉對照",
     "fm-oem":"OEM / 品牌","fm-model":"設備型號","fm-cat":"零件類型",
     "fm-oem-any":"任何 OEM","fm-model-any":"任何型號（先揀 OEM）","fm-cat-any":"任何零件類型",
@@ -225,7 +227,7 @@ const I18N = {
     "cat-all":"所有類別","md-parts-for":"此型號零件可來電查詢"
   }
 };
-let lang = "en";
+let lang = localStorage.getItem("lang") || "en";
 const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
 
 /* ---------------- demo data ---------------- */
@@ -592,7 +594,7 @@ const XREF = [
 ];
 
 /* Featured parts (Sage-style best sellers) */
-const FEATURED = ["TL-4812-201","WB-BRK-700","GP-400-110","TX-1500-003","AS-FILT-12","WB-TYR-650-10","GP-400-224","TX-2210-A"];
+const FEATURED = ["102638","114010","100723","101782","101843","109202","107139","119551"];
 
 /* Featured brands wall */
 const FEATURED_BRANDS = ["TLD","Goldhofer","Douglas","JBT AeroTech","TUG","Houchin","Mallaghan","DOLL","Kalmar","Charlatte","ITW GSE","Fast Global"];
@@ -663,6 +665,7 @@ function applyI18n(){
 /* re-populate finder dropdowns on language switch (labels are translated) */
 function initFinderReset(){
   const oemSel = $("#fOem"), modelSel = $("#fModel"), catSel = $("#fPartCat");
+  if(!oemSel || !modelSel || !catSel) return;  // page without the finder form
   const prevOem = oemSel.value, prevModel = modelSel.value, prevCat = catSel.value;
   const oems = [...new Set(MODELS.map(m => m.oem))].sort();
   const fill = (sel, firstLabel, pairs, disabled) => {
@@ -689,6 +692,7 @@ function initFinderReset(){
 /* ---------------- equipment categories ---------------- */
 function renderCats(){
   const grid = $("#catGrid");
+  if(!grid) return;  // page without the category strip (catalog.html etc.)
   grid.textContent = "";
   CATS.forEach(c => {
     const card = cloneTpl("tpl-cat-card");
@@ -774,6 +778,7 @@ const state = { cat:"all", cond:"all", price:"all", stockOnly:false, sort:"relev
 function buildFilterOptions(){
   const mk = (sel, options) => {
     const el = $(sel);
+    if(!el) return;  // page without this filter control
     const cur = el.value;
     el.textContent = "";
     options.forEach(([v, label]) => {
@@ -924,6 +929,7 @@ const cart = new Map();  // pn -> qty
 
 function renderCart(){
   const listEl = $("#cartList");
+  if(!listEl) return;  // page without the RFQ drawer
   listEl.textContent = "";
   let total = 0, hasItems = cart.size > 0;
   cart.forEach((qty, pn) => {
@@ -1213,6 +1219,7 @@ function runXref(q){
 /* ---------------- featured & brands (Sage-style) ---------------- */
 function renderFeatured(){
   const grid = $("#featuredGrid");
+  if(!grid) return;  // page without the featured strip
   grid.textContent = "";
   FEATURED.forEach(pn => {
     const p = partByPn(pn);
@@ -1229,6 +1236,7 @@ function renderFeatured(){
 
 function renderBrandWall(){
   const wall = $("#brandWall");
+  if(!wall) return;  // page without the brand wall
   wall.textContent = "";
   FEATURED_BRANDS.forEach(name => {
     const chip = cloneTpl("tpl-brand");
@@ -1420,33 +1428,39 @@ function initForms(){
 
 /* ---------------- drawer / misc UI ---------------- */
 function initUi(){
+  /* resilient wiring: pages share this boot but not all mount points */
+  const wire = (sel, ev, fn) => { const el = $(sel); if(el) el.addEventListener(ev, fn); };
   const drawer = $("#drawer");
   const scrim = $("#scrim");
-  const openDrawer = () => { drawer.setAttribute("aria-hidden","false"); scrim.hidden = false; };
-  const closeDrawer = () => { drawer.setAttribute("aria-hidden","true"); scrim.hidden = true; };
-  $("#cartOpenBtn").addEventListener("click", openDrawer);
-  $("#cartClose").addEventListener("click", closeDrawer);
-  scrim.addEventListener("click", closeDrawer);
-  document.addEventListener("keydown", (e) => { if(e.key === "Escape") closeDrawer(); });
+  if(drawer && scrim){
+    const openDrawer = () => { drawer.setAttribute("aria-hidden","false"); scrim.hidden = false; };
+    const closeDrawer = () => { drawer.setAttribute("aria-hidden","true"); scrim.hidden = true; };
+    wire("#cartOpenBtn","click",openDrawer);
+    wire("#cartClose","click",closeDrawer);
+    scrim.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", (e) => { if(e.key === "Escape") closeDrawer(); });
+  }
 
-  $("#qvClose").addEventListener("click", () => $("#quickView").close());
+  wire("#qvClose","click",() => $("#quickView").close());
 
   const burger = $("#burger");
   const nav = $("#nav");
-  burger.addEventListener("click", () => {
-    const open = nav.classList.toggle("is-open");
-    burger.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  $$("#nav a").forEach(a => a.addEventListener("click", () => {
-    nav.classList.remove("is-open");
-    burger.setAttribute("aria-expanded","false");
-  }));
+  if(burger && nav){
+    burger.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    $$("#nav a").forEach(a => a.addEventListener("click", () => {
+      nav.classList.remove("is-open");
+      burger.setAttribute("aria-expanded","false");
+    }));
+  }
 
   $$(".lang-btn").forEach(btn =>
-    btn.addEventListener("click", () => { lang = btn.dataset.lang; applyI18n(); }));
+    btn.addEventListener("click", () => { lang = btn.dataset.lang; localStorage.setItem("lang", lang); applyI18n(); }));
 
-  $("#modelSearch").addEventListener("input", renderModels);
-  $("#brandChips").addEventListener("click", (e) => {
+  wire("#modelSearch","input",renderModels);
+  wire("#brandChips","click",(e) => {
     const chip = e.target.closest(".chip-light");
     if(!chip) return;
     $$(".chip-light").forEach(c => c.classList.remove("is-active"));
@@ -1454,15 +1468,15 @@ function initUi(){
     renderModels();
   });
 
-  $("#catSearch").addEventListener("input", (e) => { state.q = e.target.value; renderParts(); });
-  $("#fCat").addEventListener("change", (e) => { state.cat = e.target.value; renderParts(); });
-  $("#fCond").addEventListener("change", (e) => { state.cond = e.target.value; renderParts(); });
-  $("#fPrice").addEventListener("change", (e) => { state.price = e.target.value; renderParts(); });
-  $("#fStock").addEventListener("change", (e) => { state.stockOnly = e.target.checked; renderParts(); });
-  $("#fSort").addEventListener("change", (e) => { state.sort = e.target.value; renderParts(); });
-  $("#clearFilters").addEventListener("click", resetFilters);
-  $("#emptyReset").addEventListener("click", resetFilters);
-  $("#modelClear").addEventListener("click", clearModelFilter);
+  wire("#catSearch","input",(e) => { state.q = e.target.value; renderParts(); });
+  wire("#fCat","change",(e) => { state.cat = e.target.value; renderParts(); });
+  wire("#fCond","change",(e) => { state.cond = e.target.value; renderParts(); });
+  wire("#fPrice","change",(e) => { state.price = e.target.value; renderParts(); });
+  wire("#fStock","change",(e) => { state.stockOnly = e.target.checked; renderParts(); });
+  wire("#fSort","change",(e) => { state.sort = e.target.value; renderParts(); });
+  wire("#clearFilters","click",resetFilters);
+  wire("#emptyReset","click",resetFilters);
+  wire("#modelClear","click",clearModelFilter);
 }
 
 function resetFilters(){
@@ -1514,10 +1528,31 @@ function cartLoad(){
   }catch(err){ /* corrupted state — start clean */ }
 }
 
+/* ---------------- catalog mobile: collapsible filters (grid-first) ---------------- */
+function initFiltersToggle(){
+  const filters = document.querySelector(".filters");
+  if(!filters || filters.querySelector(".filters-toggle")) return;
+  const head = filters.querySelector(".filters-head");
+  if(!head) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "filters-toggle";
+  btn.setAttribute("aria-expanded","false");
+  btn.innerHTML = '<span data-i18n="fl-title">Filters</span>';
+  head.insertBefore(btn, head.firstChild);
+  const mq = window.matchMedia("(max-width:760px)");
+  btn.addEventListener("click", () => {
+    const nowOpen = filters.classList.toggle("is-open");
+    filters.classList.toggle("is-collapsed", !nowOpen);
+    btn.setAttribute("aria-expanded", String(nowOpen));
+  });
+  filters.classList.toggle("is-collapsed", mq.matches);
+}
 document.addEventListener("DOMContentLoaded", () => {
   cartLoad();
   safe(initUi);
   safe(initSearchModes);
+  safe(initFiltersToggle);
   safe(initFinder);
   safe(initXref);
   safe(initHeroSearch);
