@@ -13,18 +13,60 @@ const I18N = {
   en: {
     "skip":"Skip to content",
     "nav-equipment":"Equipment","nav-models":"Models","nav-parts":"Parts Catalog",
-    "nav-visual":"Photo Search","nav-services":"Services","nav-contact":"Contact","nav-rfq":"RFQ List",
-    "hero-kicker":"Ground support equipment parts",
-    "hero-title":"Keep your ramp moving.",
-    "hero-sub":"Genuine and PMA parts for tow tractors, belt loaders, GPUs, air start units and more — sourced, certified and shipped worldwide.",
-    "hero-cta":"Browse the parts catalog",
+    "nav-visual":"Photo Search","nav-services":"Services","nav-support":"Support Network","nav-contact":"Contact","nav-rfq":"RFQ List",
+    "pn-kicker":"GSE Support Network",
+    "pn-title":"One request. Volume pricing. The right partner.",
+    "pn-sub":"Workshops and equipment operators worldwide share one pain: the right part or the right technician is hard to find. The Support Network pools those requests, matches them to vetted service departments — AOG response, field service, workshop overhaul, component sourcing — and uses combined volume to secure better prices for everyone. One request is all you send.",
+    "pn-how-t":"How the network works",
+    "pn-how-1t":"Send your request","pn-how-1d":"Describe the equipment, the fault and your location — one form covers the entire network.",
+    "pn-how-2t":"We route it","pn-how-2d":"Your request goes to the partner whose service department covers that equipment type and region.",
+    "pn-how-3t":"Partner responds","pn-how-3d":"You receive a direct reply with scope, lead time and pricing — to the GSE Spares service standard.",
+    "pn-cap-t":"Service capabilities on the network",
+    "pn-cap-aog-t":"AOG response","pn-cap-aog-d":"Priority sourcing and dispatch when ground equipment fails with an aircraft on the stand.",
+    "pn-cap-field-t":"Field service","pn-cap-field-d":"On-ramp repair, troubleshooting and preventive maintenance by partner service engineers.",
+    "pn-cap-shop-t":"Workshop overhaul","pn-cap-shop-d":"Component overhaul, exchange units and load testing at partner workshops.",
+    "pn-cap-src-t":"Component sourcing","pn-cap-src-d":"Hard-to-find parts located through the network's combined supplier inventory.",
+    "pn-cap-test-t":"Testing & calibration",
+    "pv-apply":"Apply for this slot",
+    "pn-dir-t":"Partner directory",
+    "pn-dir-note":"Founding partner on board. The slots below are open — service departments are joining the network on a rolling basis.",
+    "pv-active":"Active partner","pv-open":"Slot open — recruiting",
+    "pv-caps":"Capabilities","pv-regions":"Coverage","pv-sla":"Response","pv-none":"—",
+    "pvc-gse":"In-house service desk for parts customers: AOG dispatch, field support and sourcing across the GSE Spares inventory.",
+    "pvc-oem":"Authorized dealer workshops for tow tractors, GPUs and belt loaders. Apply to list your service department here.",
+    "pvc-overhaul":"Brakes, wheels, transmissions and hydraulic component overhaul with load testing. Apply to list your workshop here.",
+    "pvc-field":"On-ramp service engineers covering airports across the region. Apply to list your coverage area here.",
+    "pvc-lab":"Gauge, hose and load-test calibration for GSE fleets. Apply to list your laboratory here.",
+    "pv-apply":"Apply for this slot",
+    "pn-band-t":"Beyond parts: the GSE Support Network",
+    "pn-band-d":"AOG response, field service and workshop overhaul through vetted partner service departments. Operators: route a request. Service departments: join the network.",
+    "pn-band-cta":"Explore the Support Network",
+    "pn-join-t":"Run a GSE service department?",
+    "pn-join-d":"Join the Support Network and receive qualified service leads from GSE operators worldwide. We route the request, you respond and win the work. No listing fee for founding partners.",
+    "pn-join-p1":"Qualified leads matched to your equipment coverage",
+    "pn-join-p2":"Your service department listed on a growing industry platform",
+    "pn-join-p3":"Direct operator contact — transparent commercial terms agreed with the desk upfront",
+    "pf-title":"Apply to join the network",
+    "pf-company":"Company *","pf-contact":"Contact person *","pf-email":"Email *","pf-phone":"Phone",
+    "pf-focus":"Main equipment focus","pf-regions":"Regions covered","pf-services":"Services offered",
+    "pf-svc-train":"Training",
+    "pf-fo-tow":"Tow tractors","pf-fo-belt":"Belt loaders","pf-fo-gpu":"GPU & air start units","pf-fo-stair":"Passenger stairs & lifts","pf-fo-lav":"Lavatory & water service","pf-fo-deice":"De-icing equipment","pf-fo-multi":"Multiple equipment lines","pf-fo-other":"Other",
+    "pf-msg":"About your service department *","pf-send":"Apply to join",
+    "pf-note":"Founding-partner applications are reviewed within two business days.",
+    "pf-ok-t":"Application received","pf-ok-d":"Thank you — our partnerships team will reply within two business days.",
+    "pf-err-req":"Required","pf-err-email":"Enter a valid email","pf-err-send":"Sending failed — please email sales@gse-spares.com directly.",
+    "fm-finder":"Equipment Finder",
+    "hero-kicker":"GSE parts desk — worldwide sourcing",
+    "hero-title":"Any airport. Any GSE part. One request.",
+    "hero-sub":"Hard-to-find ground support equipment parts are our daily job. Name the machine — we identify the part, pool demand from operators worldwide for better prices, and ship anywhere. Real photos, verified OEM references, reply within 24 hours.",
+    "hero-cta":"Send a parts request","hero-cta2":"Browse the parts catalog",
     "fm-finder":"Equipment Finder","fm-search":"Part No. Search","fm-xref":"Cross-Reference",
     "fm-oem":"OEM / Brand","fm-model":"Equipment Model","fm-cat":"Part Type",
     "fm-oem-any":"Any OEM","fm-model-any":"Any model (pick OEM first)","fm-cat-any":"Any part type",
     "fm-go":"Find Parts","fm-hint":"Not sure of the model? Send us a nameplate photo:","fm-photo":"Photo Search →",
     "xr-ph":"Enter OEM part number e.g. TLD 4812-201…","xr-go":"Look Up",
     "xr-hint":"Type any OEM reference — instant cross-reference:",
-    "xr-oem-ref":"OEM reference","xr-count":"{n} verified interchange(s) found",
+    "xr-oem-ref":"OEM reference","xr-count":"{n} verified interchange(s) found","xr-direct":"{n} in-stock match(es) — direct from our catalog:",
     "xr-none-1":"No interchange on file for","xr-none-2":"yet.","xr-none-3":"Send it to our sourcing desk — we add new cross-references weekly and will quote an equivalent.",
     "seg-all":"All","seg-part":"Part No.","seg-model":"Equipment",
     "hero-search-ph":"Search part number, model or keyword…","hero-go":"Search","hero-try":"Try:",
@@ -77,21 +119,21 @@ const I18N = {
     "ab1t":"From the workshop, not a catalogue","ab1d":"Our background is hands-on GSE fleet maintenance and overhaul. Every part we quote has been sourced, handled or fitted by people who work on these machines daily — so when we say it fits, it fits.",
     "ab2t":"Fitment data from real records","ab2d":"Our cross-reference database is built from maintenance work-order records covering 9,500+ units of equipment and 9,000+ part numbers. Ask us \"will this fit my unit?\" — we answer from records, not guesses.",
     "ab3t":"Three sourcing channels","ab3d":"Genuine OEM, certified PMA and quality used / exchange units — quoted side by side, so you choose the right balance of cost and lead time.",
-    "ab4t":"Photo identification service","ab4d":"No part number? Send a photo of the part or its nameplate — we identify it and quote, usually within one business day.",
+    "ab4t":"Photo identification service","ab4d":"No part number? Send a photo of the part or its nameplate — we identify it and quote, usually within 24 hours.",
     "nav-about":"About",
     "ct-title":"Quality & documentation","ct-doc1":"Documented orders — invoice & packing list","ct-doc2":"OEM & certified PMA sourcing","ct-doc3":"Actual-part photos before dispatch","ct-doc4":"Traceability documents on request",
     "ct-sub":"Documentation attached to every order.",
     "pg-cat-kicker":"Catalog","pg-cat-title":"Parts Catalog.","pg-cat-sub":"Browse every listed part by number, equipment type, brand and condition. Filter, shortlist, and send one consolidated RFQ.",
     "pg-about-kicker":"About us","pg-about-title":"Workshop roots. Global parts network.","pg-about-sub":"GSE Spares is the parts arm of an independent Hong Kong GSE workshop — every listing is backed by hands-on fitment experience.",
-    "pg-contact-kicker":"Contact","pg-contact-title":"Request a quote.","pg-contact-sub":"Send part numbers or a nameplate photo — you get a substantive reply within one business day.",
+    "pg-contact-kicker":"Contact","pg-contact-title":"Request a quote.","pg-contact-sub":"Send part numbers or a nameplate photo — you get a substantive reply within 24 hours.",
     "cta-title":"Can't find the part? We'll source it.","cta-sub":"Nameplate photo, old part number or equipment model — any starting point works.","cta-btn":"Start an RFQ →",
     "rfq-kicker":"Get a quote","rfq-title":"Request for quotation",
-    "rfq-sub":"Tell us the part numbers or the equipment — we reply within one business day.",
+    "rfq-sub":"Tell us the part numbers or the equipment — we reply within 24 hours.",
     "f-name":"Name *","f-company":"Company","f-email":"Email *","f-phone":"Phone",
-    "f-msg":"Part numbers / equipment *","f-send":"Submit RFQ",
-    "f-note":"We reply within one business day.",
+    "f-msg":"Part numbers / equipment *","f-send":"Submit RFQ","f-eq":"Equipment make / model","f-eq-ph":"e.g. Toyota tow tractor 02-2TD25, TLD ASU-600","f-loc":"Airport / city","f-loc-ph":"e.g. HKG, Manila, DXB","f-urg":"Urgency","f-urg-r":"Routine","f-urg-d":"Equipment down — urgent",
+    "f-note":"We reply within 24 hours. For equipment-down situations, WhatsApp us for the fastest response.",
     "f-ok-t":"RFQ received",
-    "f-ok-d":"Thank you — our sales team has received your enquiry and will reply within one business day.",
+    "f-ok-d":"Thank you — our sales team has received your enquiry and will reply within 24 hours.",
     "f-err-name":"Please tell us your name.","f-err-email":"Please enter a valid email address.","f-err-msg":"Please list at least one part number or equipment type.",
     "f-sending":"Sending…","f-err-send":"Sending failed — please try again shortly, or email us directly.",
     "info-title":"Talk to our team","info-sales":"Sales & RFQ","info-wa":"WhatsApp",
@@ -121,18 +163,18 @@ const I18N = {
   zh: {
     "skip":"跳至內容",
     "nav-equipment":"設備","nav-models":"型號","nav-parts":"零件目錄",
-    "nav-visual":"圖片搜尋","nav-services":"服務","nav-contact":"聯絡","nav-rfq":"詢價單",
-    "hero-kicker":"機場地勤設備零件",
-    "hero-title":"讓停機坪不停擺。",
-    "hero-sub":"牽引車、行李輸送帶車、地面電源、氣源車等原廠及 PMA 零件 — 全球採購、認證齊全、直送到場。",
-    "hero-cta":"瀏覽零件目錄",
+    "nav-visual":"圖片搜尋","nav-services":"服務","nav-support":"支援網絡","nav-contact":"聯絡","nav-rfq":"詢價單",
+    "hero-kicker":"機場地勤設備零件・全球採購窗口",
+    "hero-title":"任何機場・任何零件・一個請求。",
+    "hero-sub":"難買零件的痛點在這裡終結。說出設備型號，我們替你辨認零件；集結全球需求集小成多，為大家爭取更好價錢。實物照片、已核實 OEM 對照，24 小時內回覆。",
+    "hero-cta":"提出零件請求","hero-cta2":"瀏覽零件目錄",
     "fm-finder":"設備搜尋器","fm-search":"零件編號搜尋","fm-xref":"交叉對照",
     "fm-oem":"OEM / 品牌","fm-model":"設備型號","fm-cat":"零件類型",
     "fm-oem-any":"任何 OEM","fm-model-any":"任何型號（先揀 OEM）","fm-cat-any":"任何零件類型",
     "fm-go":"搵零件","fm-hint":"唔確定型號？影張銘牌相俾我哋：","fm-photo":"圖片搜尋 →",
     "xr-ph":"輸入 OEM 原廠件號，例如 TLD 4812-201…","xr-go":"查詢",
     "xr-hint":"輸入任何原廠件號 — 即時交叉對照：",
-    "xr-oem-ref":"原廠件號","xr-count":"搵到 {n} 條已驗證互通件號",
+    "xr-oem-ref":"原廠件號","xr-count":"搵到 {n} 條已驗證互通件號","xr-direct":"現貨配對 {n} 項 — 直接選購：",
     "xr-none-1":"暫未收錄","xr-none-2":"嘅互通件號。","xr-none-3":"將件號發俾我哋採購部 — 交叉對照表每週更新，我哋會報等效件俾你。",
     "seg-all":"全部","seg-part":"零件編號","seg-model":"設備",
     "hero-search-ph":"搜尋零件編號、型號或關鍵字…","hero-go":"搜尋","hero-try":"試試：",
@@ -185,21 +227,21 @@ const I18N = {
     "ab1t":"工場出身，唔係得個目錄","ab1d":"我哋背景係 GSE 車隊維修及大修，全部前線工場經驗。每件報價零件，都係由日日掂呢啲機器嘅人採購、經手或者裝過 — 話啱就係啱。",
     "ab2t":"真工單數據，唔靠估","ab2d":"交叉對照資料庫來自真實維修工單紀錄，覆蓋 9,500+ 部設備、9,000+ 個零件編號。問「裝唔裝到我部機？」— 我哋用紀錄答你。",
     "ab3t":"三條採購渠道","ab3d":"原廠 OEM、認證 PMA、優質二手／交換件 — 同場並列報價，成本同交期自己揀。",
-    "ab4t":"影相辨認零件","ab4d":"冇零件編號？影張零件或銘牌相俾我哋 — 我哋辨認之後報價，通常一個工作天內回覆。",
+    "ab4t":"影相辨認零件","ab4d":"冇零件編號？影張零件或銘牌相俾我哋 — 我哋辨認之後報價，通常 24 小時內回覆。",
     "nav-about":"關於我哋",
     "ct-title":"品質與文件","ct-doc1":"每單附文件 — 發票及裝箱單","ct-doc2":"OEM 及認證 PMA 貨源","ct-doc3":"出貨前實物照片","ct-doc4":"可追溯文件可按要求提供",
     "ct-sub":"每張訂單均附文件。",
     "pg-cat-kicker":"零件目錄","pg-cat-title":"零件總目錄。","pg-cat-sub":"按零件號、設備類型、品牌與狀態瀏覽全部上架零件；篩選、加入清單，一次過發出合併報價。",
     "pg-about-kicker":"關於我們","pg-about-title":"車房起家．全球零件網絡。","pg-about-sub":"GSE Spares 是香港獨立 GSE 維修車房的零件部門 — 每件上架零件都有實裝經驗做後盾。",
-    "pg-contact-kicker":"聯絡我們","pg-contact-title":"取得報價。","pg-contact-sub":"俾零件號或銘牌相我哋 — 一個工作天內有實質回覆。",
+    "pg-contact-kicker":"聯絡我們","pg-contact-title":"取得報價。","pg-contact-sub":"俾零件號或銘牌相我哋 — 24 小時內有實質回覆。",
     "cta-title":"搵唔到零件？我哋幫你搵。","cta-sub":"銘牌相、舊零件號或設備型號 — 任何起點都得。","cta-btn":"開始詢價 →",
     "rfq-kicker":"索取報價","rfq-title":"詢價請求 (RFQ)",
-    "rfq-sub":"話我知零件編號或設備型號 — 一個工作天內回覆。",
+    "rfq-sub":"話我知零件編號或設備型號 — 24 小時內回覆。",
     "f-name":"姓名 *","f-company":"公司","f-email":"電郵 *","f-phone":"電話",
-    "f-msg":"零件編號 / 設備 *","f-send":"發送詢價",
-    "f-note":"一個工作天內回覆。",
+    "f-msg":"零件編號 / 設備 *","f-send":"發送詢價","f-eq":"設備廠牌 / 型號","f-eq-ph":"例如：豐田牽引車 02-2TD25、TLD ASU-600","f-loc":"機場 / 城市","f-loc-ph":"例如：HKG、馬尼拉、DXB","f-urg":"緊急程度","f-urg-r":"一般","f-urg-d":"設備停擺 — 急件",
+    "f-note":"24 小時內回覆。設備停擺急件請直接 WhatsApp，反應最快。",
     "f-ok-t":"已收到詢價",
-    "f-ok-d":"多謝 — 銷售團隊已收到你嘅查詢，一個工作天內回覆。",
+    "f-ok-d":"多謝 — 銷售團隊已收到你嘅查詢，24 小時內回覆。",
     "f-err-name":"請填寫姓名。","f-err-email":"請填寫有效電郵地址。","f-err-msg":"請列出至少一項零件編號或設備型號。",
     "f-sending":"發送中…","f-err-send":"發送失敗 — 請稍後再試，或直接電郵我哋。",
     "info-title":"聯絡我哋團隊","info-sales":"銷售及詢價","info-wa":"WhatsApp 查詢",
@@ -224,7 +266,44 @@ const I18N = {
     "price-all":"任何價格","price-0-200":"$200 以下","price-200-600":"$200 – $600",
     "price-600":"$600 以上","price-rfq-only":"只顯示詢價項",
     "toast-added":"已加入詢價單",
-    "cat-all":"所有類別","md-parts-for":"此型號零件可來電查詢"
+    "cat-all":"所有類別","md-parts-for":"此型號零件可來電查詢",
+    "pn-kicker":"GSE 支援網絡",
+    "pn-title":"一個請求・集小成多・配對啱夥伴。",
+    "pn-sub":"全世界嘅車房同設備用家都面對同一個痛點：啱嘅零件、啱嘅師傅難搵。支援網絡將大家嘅需求集小成多，配對到經審核嘅售後服務部門 — AOG 應援、上門維修、廠房大修、零件代購 — 再用集合訂單量為大家爭取更好價錢。你只需要發出一個請求。",
+    "pn-how-t":"支援網絡點樣運作",
+    "pn-how-1t":"發出請求","pn-how-1d":"講明設備、故障情況同所在機場 — 一張表格覆蓋成個網絡。",
+    "pn-how-2t":"我哋負責配對","pn-how-2d":"你嘅請求會轉介到啱嗰個服務夥伴 — 佢嘅服務部門正正覆蓋該設備類型同地區。",
+    "pn-how-3t":"夥伴回覆","pn-how-3d":"你會直接收到工作範圍、工期同報價 — 一概以 GSE Spares 嘅服務標準交付。",
+    "pn-cap-t":"網絡上嘅服務能力",
+    "pn-cap-aog-t":"AOG 應援","pn-cap-aog-d":"地面設備停擺時嘅優先搵件同緊急調度。",
+    "pn-cap-field-t":"上門維修","pn-cap-field-d":"夥伴服務工程師到場維修、排障同預防保養。",
+    "pn-cap-shop-t":"廠房大修","pn-cap-shop-d":"部件大修、交換件同負載測試，喺夥伴廠房完成。",
+    "pn-cap-src-t":"零件代購","pn-cap-src-d":"透過網絡集合供應商庫存，搵出難買零件。",
+    "pn-cap-test-t":"測試與校準",
+    "pv-apply":"申請此空缺",
+    "pn-dir-t":"夥伴目錄","pn-dir-note":"首批夥伴已進駐。下方名額開放中 — 服務部門正陸續加入網絡。",
+    "pv-active":"現役夥伴","pv-open":"名額開放 — 招募中","pv-caps":"服務能力","pv-regions":"覆蓋地區","pv-sla":"回應","pv-none":"—",
+    "pvc-gse":"零件客戶嘅內部服務台：AOG 調度、上門支援，覆蓋 GSE Spares 全線庫存。",
+    "pvc-oem":"牽引車、地面電源及輸送帶車授權經銷廠房。歡迎申請將你嘅服務部門列入此處。",
+    "pvc-overhaul":"剎車、車輪、變速箱同液壓部件大修，附負載測試。歡迎申請列入你嘅廠房。",
+    "pvc-field":"服務工程師覆蓋區內多個機場。歡迎申請列入你嘅覆蓋範圍。",
+    "pvc-lab":"GSE 車隊嘅儀錶、喉管及負載測試校準。歡迎申請列入你嘅實驗室。",
+    "pv-apply":"申請此名額",
+    "pn-band-t":"零件以外：GSE 支援網絡","pn-band-d":"透過經審核嘅夥伴服務部門，提供 AOG 應援、上門維修同廠房大修。用家：轉介請求。服務部門：加入網絡。","pn-band-cta":"了解支援網絡",
+    "pn-join-t":"你經營 GSE 服務部門？",
+    "pn-join-d":"加入支援網絡，接收來自全球 GSE 用家嘅優質服務查詢。我哋負責配對，你負責接單開工。創始夥伴免費上榜。",
+    "pn-join-p1":"按你嘅設備覆蓋配對嘅優質查詢",
+    "pn-join-p2":"喺一個不斷增長嘅行業平台上展示你嘅服務部門",
+    "pn-join-p3":"直接同用家聯繫 — 商業條款事前講明，透明清晰",
+    "pf-title":"申請加入網絡",
+    "pf-company":"公司名稱 *","pf-contact":"聯絡人 *","pf-email":"電郵 *","pf-phone":"電話",
+    "pf-focus":"主要設備範圍","pf-regions":"覆蓋地區","pf-services":"提供服務",
+    "pf-svc-train":"培訓",
+    "pf-fo-tow":"牽引車","pf-fo-belt":"輸送帶車","pf-fo-gpu":"地面電源及氣源車","pf-fo-stair":"客梯車及升降設備","pf-fo-lav":"污水車及清水車","pf-fo-deice":"除冰設備","pf-fo-multi":"多種設備","pf-fo-other":"其他",
+    "pf-msg":"關於你嘅服務部門 *","pf-send":"申請加入",
+    "pf-note":"創始夥伴申請將於兩個工作天內審核。",
+    "pf-ok-t":"已收到申請","pf-ok-d":"多謝 — 夥伴團隊將於兩個工作天內回覆。",
+    "pf-err-req":"必填","pf-err-email":"請填寫有效電郵","pf-err-send":"發送失敗 — 請直接電郵 sales@gse-spares.com。"
   }
 };
 let lang = localStorage.getItem("lang") || "en";
@@ -599,6 +678,42 @@ const FEATURED = ["102638","114010","100723","101782","101843","109202","107139"
 /* Featured brands wall */
 const FEATURED_BRANDS = ["TLD","Goldhofer","Douglas","JBT AeroTech","TUG","Houchin","Mallaghan","DOLL","Kalmar","Charlatte","ITW GSE","Fast Global"];
 
+/* ---------- Support Network partner directory (partners.html) ---------- */
+const CAP_KEYS = { aog:"pn-cap-aog-t", field:"pn-cap-field-t", shop:"pn-cap-shop-t", src:"pn-cap-src-t", test:"pn-cap-test-t" };
+
+/* render the Support Network partner directory (partners.html #partnerGrid) */
+function renderPartners(){
+  const grid = $("#partnerGrid");
+  if(!grid) return;
+  grid.textContent = "";
+  PARTNERS.forEach(pv => {
+    const active = pv.status === "active";
+    const card = document.createElement("article");
+    card.className = "pvc-card " + (active ? "is-active" : "is-open");
+    card.innerHTML =
+      '<div class="pvc-top"><span class="pvc-badge" data-i18n="' + (active ? "pv-active" : "pv-open") + '">' + (active ? "Active partner" : "Slot open — recruiting") + '</span></div>' +
+      '<h3 class="pvc-name"></h3>' +
+      '<p class="pvc-desc" data-i18n="' + pv.descKey + '"></p>' +
+      '<div class="pvc-chips">' + pv.caps.map(c => '<span class="chip" data-i18n="' + CAP_KEYS[c] + '"></span>').join("") + '</div>' +
+      (active ? '<p class="pvc-meta"><span data-i18n="pv-regions">Regions</span>: ' + pv.regions + ' &middot; <span data-i18n="pv-sla">SLA</span>: ' + pv.sla + '</p>'
+              : '<a class="btn btn-outline pvc-apply" href="#join" data-i18n="pv-apply">Apply for this slot</a>');
+    card.querySelector(".pvc-name").textContent = pv.name;
+    grid.appendChild(card);
+  });
+}
+const PARTNERS = [
+  { id:"svc-unit", name:"GSE Spares Service Unit", status:"active",
+    caps:["aog","field","src"], regions:"Hong Kong / Macau / South China", sla:"24 h", descKey:"pvc-gse" },
+  { id:"oem-dealer", name:"OEM dealer service department", status:"open",
+    caps:["shop","field"], regions:"", sla:"", descKey:"pvc-oem" },
+  { id:"overhaul", name:"Component overhaul workshop", status:"open",
+    caps:["shop"], regions:"", sla:"", descKey:"pvc-overhaul" },
+  { id:"field-partner", name:"Regional field-service partner", status:"open",
+    caps:["field","aog"], regions:"", sla:"", descKey:"pvc-field" },
+  { id:"calibration", name:"Calibration & test laboratory", status:"open",
+    caps:["test"], regions:"", sla:"", descKey:"pvc-lab" }
+];
+
 /* Visual-search demo result set — verified real-photo parts across categories */
 const VS_PARTS = [
   {ref:"100245", ico:"ico-cat-engine",    score:98.6},
@@ -816,6 +931,7 @@ function filteredParts(){
       list = list.filter(p =>
         p.pn.toLowerCase().includes(q) ||
         p.nm.toLowerCase().includes(q) ||
+        (p.oem || "").toLowerCase().includes(q) ||
         catLabel(p.cat).toLowerCase().includes(q) ||
         p.fits.some(f => f.toLowerCase().includes(q))
       );
@@ -1180,9 +1296,14 @@ function runXref(q){
     return xOemPn.includes(query) || xPn.includes(query) ||
            (pn && xPn.includes(normPn(pn)) && (!brand || normPn(x.oem).startsWith(normPn(brand).slice(0,3))));
   });
+  const seen = new Set(hits.map(x => x.ourPn));
+  const direct = PARTS.filter(p => {
+    if(seen.has(p.pn)) return false;
+    return normPn(p.pn).includes(query) || normPn(p.oem || "").includes(query);
+  }).slice(0, 10);
   box.textContent = "";
   box.hidden = false;
-  if(!hits.length){
+  if(!hits.length && !direct.length){
     const none = document.createElement("div");
     none.className = "xref-none";
     const s1 = document.createElement("span");
@@ -1199,10 +1320,12 @@ function runXref(q){
     box.appendChild(none);
     return;
   }
-  const head = document.createElement("p");
-  head.className = "xref-count";
-  head.textContent = t("xr-count").replace("{n}", hits.length);
-  box.appendChild(head);
+  if(hits.length){
+    const head = document.createElement("p");
+    head.className = "xref-count";
+    head.textContent = t("xr-count").replace("{n}", hits.length);
+    box.appendChild(head);
+  }
   hits.forEach(x => {
     const p = partByPn(x.ourPn);
     if(!p) return;
@@ -1214,6 +1337,21 @@ function runXref(q){
     $('[data-act="add"]', row).addEventListener("click", () => addToCart(x.ourPn));
     box.appendChild(row);
   });
+  if(direct.length){
+    const head2 = document.createElement("p");
+    head2.className = "xref-count";
+    head2.textContent = t("xr-direct").replace("{n}", direct.length);
+    box.appendChild(head2);
+    direct.forEach(p => {
+      const row = cloneTpl("tpl-xref-row");
+      $("[data-f=oemPn]", row).textContent = p.oem || p.pn;
+      $("[data-f=oemBrand]", row).textContent = t("xr-oem-ref");
+      $("[data-f=ourPn]", row).textContent = p.pn;
+      $("[data-f=ourNm]", row).textContent = p.nm + (p.price === null ? "" : " · " + fmtPrice(p.price));
+      $('[data-act="add"]', row).addEventListener("click", () => addToCart(p.pn));
+      box.appendChild(row);
+    });
+  }
 }
 
 /* ---------------- featured & brands (Sage-style) ---------------- */
@@ -1356,6 +1494,17 @@ function initForms(){
   const form = $("#rfqForm");
   if(form){
   const sendBtn = $("#rfqSend");
+  const qp = new URLSearchParams(location.search);
+  const qpn = qp.get("pn");
+  if(qpn){
+    const line = qpn + (qp.get("nm") ? " — " + qp.get("nm") : "");
+    const items = $("#rfqItems");
+    const msg = $("#cMsg");
+    if(items && !items.value) items.value = line;
+    else if(msg && !msg.value) msg.value = line;
+    const subj = form.querySelector('[name="_subject"]');
+    if(subj) subj.value = "Parts request: " + line + " — gse-spares.com";
+  }
   const setErr = (inputId, errId, msg) => {
     const err = $(errId);
     err.textContent = msg || "";
@@ -1558,6 +1707,7 @@ document.addEventListener("DOMContentLoaded", () => {
   safe(initHeroSearch);
   safe(initVisualSearch);
   safe(initForms);
+  safe(renderPartners);
   safe(applyI18n);
   safe(renderFeatured);
   safe(renderBrandWall);
